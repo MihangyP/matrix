@@ -8,7 +8,8 @@ SRCS		= add_sub_scale.cpp \
 			  norm.cpp \
 			  cosine.cpp \
 			  cross_product.cpp \
-			  matrix_multiplication
+			  matrix_multiplication.cpp \
+			  trace.cpp
 
 BINS		= $(SRCS:.cpp=)
 RM			= rm -rf
@@ -36,6 +37,9 @@ cross_product: $(HEADERS) cross_product.cpp
 
 matrix_multiplication: $(HEADERS) matrix_multiplication.cpp
 	$(CXXC) $(CXXFLAGS) matrix_multiplication.cpp -o matrix_multiplication
+
+trace: $(HEADERS) trace.cpp
+	$(CXXC) $(CXXFLAGS) trace.cpp -o trace
 
 clean:
 	$(RM) $(BINS)

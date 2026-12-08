@@ -96,6 +96,9 @@ class	Matrix {
 		// ex07
 		Vector<K>	mul_vec(Vector<K> vec);
 		Matrix<K>	mul_mat(Matrix<K> mat);
+
+		// ex08
+		K	trace(void);
 };
 
 
@@ -152,8 +155,21 @@ Vector<K>	Matrix<K>::mul_vec(Vector<K> vec) {
 template <typename K>
 Matrix<K>	Matrix<K>::mul_mat(Matrix<K> mat) {
 	std::vector<Vector<K>>	result;
+	(void)mat;
 	// TODO
 	return (Matrix<K>(result));
+}
+
+template <typename K>
+K	Matrix<K>::trace(void) {
+	K	result = static_cast<K>(0);
+	for (std::size_t j = 0; j < _data.size(); ++j) {
+		for (std::size_t i = 0; i < _data[0].size(); ++i) {
+			if (j == i)
+				result += _data[j][i];
+		}
+	}
+	return result;
 }
 
 template <typename K>
