@@ -6,6 +6,7 @@
 #include <stdexcept>
 #include <vector>
 #include <iostream>
+#include <cmath>
 
 template <typename K>
 class	Vector {
@@ -102,8 +103,13 @@ class	Vector {
 		void	sub(Vector<K>	&v);
 		void	scl(K			a);
 
-		// 
+		// ex03
 		K	dot(Vector<K> v);
+
+		// ex04
+		float	norm_1(void);
+		float	norm(void);
+		float	norm_inf(void);	
 };
 
 template <typename K>
@@ -136,6 +142,33 @@ K	Vector<K>::dot(Vector<K> v) {
 	for (std::size_t i = 0; i < v.size(); ++i)
 		result += _data[i] * v[i];
 	return result;
+}
+
+template <typename K>
+float	Vector<K>::norm_1(void) {
+	float	result = 0.0;
+	for (std::size_t i = 0; i < _data.size(); ++i)
+		result += std::abs(_data[i]);
+	return result;
+}
+
+template <typename K>
+float	Vector<K>::norm(void) {
+	float	result = 0.0;
+	for (std::size_t i = 0; i < _data.size(); ++i)
+		result += _data[i] * _data[i];
+	result = std::sqrt(result);
+	return result;
+}
+
+template <typename K>
+float	Vector<K>::norm_inf(void) {
+	float	result = std::abs(_data[0]);
+	for (size_t i = 1; i < _data.size(); ++i) {
+		if (std::abs(_data[i]) > result)
+			result = std::abs(_data[i]);
+	}
+	return (result);
 }
 
 template <typename K>

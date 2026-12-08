@@ -4,7 +4,8 @@ HEADERS		= Vector.hpp Matrix.hpp
 SRCS		= add_sub_scale.cpp \
 			  linear_combination.cpp \
 			  linear_interpolation.cpp \
-			  dot_product.cpp
+			  dot_product.cpp \
+			  norm.cpp
 
 BINS		= $(SRCS:.cpp=)
 RM			= rm -rf
@@ -20,6 +21,9 @@ linear_interpolation: $(HEADERS) linear_interpolation.cpp
 
 dot_product: $(HEADERS) dot_product.cpp
 	$(CXXC) $(CXXFLAGS) dot_product.cpp -o dot_product
+
+norm: $(HEADERS) norm.cpp
+	$(CXXC) $(CXXFLAGS) norm.cpp -o norm
 
 clean:
 	$(RM) $(BINS)
