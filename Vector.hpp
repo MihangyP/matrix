@@ -3,6 +3,7 @@
 
 #include <cstddef>
 #include <initializer_list>
+#include <stdexcept>
 #include <vector>
 #include <iostream>
 
@@ -59,22 +60,37 @@ class	Vector {
 
 		Vector<K>	operator+(const Vector<K> &v) {
 			std::size_t	size = v.size();
-			Vector<K>	result(size);
+			std::vector<K>	result;
 
-			for (std::size_t i = 0; i < size; ++i)
-				result[i] = _data[i] + v[i];
+			if (!has_same_size(v))
+				throw std::logic_error("Vectors must have the same size.");
+			for (std::size_t i = 0; i < size; ++i) {
+				K r = _data[i] + v[i];
+				result.push_back(r);
+			}
 
-			return (result);
+			return Vector<K>(result);
 		}
 
 		Vector<K>	operator-(const Vector<K> &v) {
 			std::size_t	size = v.size();
-			Vector<K>	result(size);
+			std::vector<K>	result;
 
-			for (std::size_t i = 0; i < size; ++i)
-				result[i] = _data[i] - v[i];
+			if (!has_same_size(v))
+				throw std::logic_error("Vectors must have the same size.");
+			for (std::size_t i = 0; i < size; ++i) {
+				K r = _data[i] - v[i];
+				result.push_back(r);
+			}
 
-			return (result);
+			return Vector<K>(result);
+		}
+
+		Vector<K>	operator*(const K a) {
+			Vector<K>	result(_data);
+			result.scl(a);
+
+			return result;
 		}
 
 		bool	has_same_size(const Vector<K> &v) {

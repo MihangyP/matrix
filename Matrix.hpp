@@ -45,8 +45,46 @@ class	Matrix {
 			return _data[i];
 		}
 
+		Matrix<K>	operator+(const Matrix &m) {
+			if (!has_same_shape(m))
+				throw std::logic_error("Matrixs must have the same shape.");
+			std::vector<Vector<K>>	result;
+			for (std::size_t i = 0; i < _data.size(); ++i) {
+				Vector<K> r = _data[i] + m[i];
+				result.push_back(r);
+			}
+			return Matrix<K>(result);
+		}
+
+		Matrix<K>	operator-(const Matrix &m) {
+			if (!has_same_shape(m))
+				throw std::logic_error("Matrixs must have the same shape.");
+			std::vector<Vector<K>>	result;
+			for (std::size_t i = 0; i < _data.size(); ++i) {
+				Vector<K> r = _data[i] - m[i];
+				result.push_back(r);
+			}
+			return Matrix<K>(result);
+
+		}
+
+		Matrix<K>	operator*(const K a) {
+			std::vector<Vector<K>>	result;
+			for (std::size_t i = 0; i < _data.size(); ++i) {
+				Vector<K> r(_data[i]);
+				r.scl(a);
+				result.push_back(r);
+			}
+			return Matrix<K>(result);
+
+		}
+
 		std::tuple<std::size_t, std::size_t>	shape(void) const {
 			return std::make_tuple<std::size_t, std::size_t>(_data[0].size(), _data.size());
+		}
+
+		bool	has_same_shape(const Matrix<K> &m) {
+			return this->shape() == m.shape();
 		}
 
 		// ex00
