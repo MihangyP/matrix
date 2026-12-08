@@ -1,0 +1,100 @@
+#ifndef __MATRIX_HPP__
+# define __MATRIX_HPP__
+
+#include "Vector.hpp"
+#include <stdexcept>
+#include <tuple>
+
+template <typename K>
+class	Matrix {
+	private:
+		std::vector<Vector<K>>	_data;
+
+	public:
+		Matrix(void) {
+			// 3D by default
+			// shape (2, 3)
+			K zero = static_cast<K>(0);
+			_data.push_back(Vector<K>({zero, zero}));
+			_data.push_back(Vector<K>({zero, zero}));
+			_data.push_back(Vector<K>({zero, zero}));
+		}
+
+		Matrix(std::tuple<std::size_t, std::size_t> shape) {
+			Vector<K>	v(std::get<0>(shape));
+			for (std::size_t i = 0; i < std::get<1>(shape); ++i)
+				_data.push_back(v);
+		}
+
+		Matrix(std::vector<Vector<K>> m): _data(m) {}
+
+		Matrix(const Matrix &other) {
+			if (&other != this)
+				_data = other._data;
+		}
+
+		Matrix&	operator=(const Matrix &other) {
+			if (&other != this)
+				_data = other._data;
+
+			return *this;	
+		}
+
+		~Matrix(void) {}
+
+		Vector<K>	operator[](const size_t i) const {
+			return _data[i];
+		}
+
+		std::tuple<std::size_t, std::size_t>	shape(void) const {
+			return std::make_tuple<std::size_t, std::size_t>(_data[0].size(), _data.size());
+		}
+
+		// ex00
+		void	add(Matrix<K> &v);
+		void	sub(Matrix<K> &v);
+		void	scl(K a);
+};
+
+
+template <typename K>
+void	Matrix<K>::add(Matrix<K> &v) {
+	int	is_same = v.shape() == shape();
+	if (!is_same)
+		throw std::logic_error("The Matrixs must have the same shape.");
+	for (std::size_t i = 0; i < std::get<1>(v.shape()); ++i) {
+		// TODO
+	}
+}
+
+template <typename K>
+void	Matrix<K>::sub(Matrix<K> &v) {
+
+}
+
+template <typename K>
+void	Matrix<K>::scl(K a) {
+
+}
+
+template <typename K>
+std::ostream&	operator<<(std::ostream &os, Matrix<K> &m) {
+	std::size_t	matrix_height = std::get<1>(m.shape());
+
+	for (std::size_t i = 0; i < matrix_height; ++i) {
+		os << "[";
+		for (std::size_t j = 0; j < m[0].size(); ++j) {
+			os << m[i][j];
+			if (j != m[0].size() - 1)
+				os << ", ";
+		}
+		if (i != matrix_height - 1)
+			std::cout << "]," << std::endl;
+		else
+			std::cout << "]";
+	}
+
+	return os;
+}
+
+#endif // __MATRIX_HPP__

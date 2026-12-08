@@ -1,0 +1,122 @@
+#ifndef __VECTOR_HPP__
+# define __VECTOR_HPP__
+
+#include <cstddef>
+#include <initializer_list>
+#include <vector>
+#include <iostream>
+
+template <typename K>
+class	Vector {
+	private:
+		std::vector<K>	_data;
+
+	public:
+		Vector(void) {
+			// 2D by default
+			_data.push_back(static_cast<K>(0));
+			_data.push_back(static_cast<K>(0));
+		}
+
+		Vector(std::size_t size) {
+			std::vector<K>	v(size);
+			_data = v;
+		}
+
+		Vector(std::vector<K> v): _data(v) {}
+
+		Vector(std::initializer_list<K>	list): _data(list) {}
+
+		Vector(const Vector<K> &other) {
+			if (&other != this)
+				_data = other._data;
+		}
+
+		Vector<K>&	operator=(const Vector<K> &other) {
+			if (&other != this)
+				_data = other._data;
+
+			return *this;
+		}
+
+		~Vector(void) {}
+
+		std::vector<K>	get_vector(void) const {
+			return _data;
+		}
+
+		void	set_vector(std::vector<K> v) {
+			_data = v;	
+		}
+
+		std::size_t	size(void) const {
+			return _data.size();
+		}
+
+		K	operator[](const std::size_t i) const {
+			return _data[i];
+		}
+
+		Vector<K>	operator+(const Vector<K> &v) {
+			std::size_t	size = v.size();
+			Vector<K>	result(size);
+
+			for (std::size_t i = 0; i < size; ++i)
+				result[i] = _data[i] + v[i];
+
+			return (result);
+		}
+
+		Vector<K>	operator-(const Vector<K> &v) {
+			std::size_t	size = v.size();
+			Vector<K>	result(size);
+
+			for (std::size_t i = 0; i < size; ++i)
+				result[i] = _data[i] - v[i];
+
+			return (result);
+		}
+
+		bool	has_same_size(const Vector<K> &v) {
+			return _data.size() == v.size();
+		}
+
+		// ex00
+		void	add(Vector<K>	&v);
+		void	sub(Vector<K>	&v);
+		void	scl(K			a);
+};
+
+template <typename K>
+void	Vector<K>::add(Vector<K> &v) {
+	if (!has_same_size(v))
+		throw std::logic_error("The vectors should have the same size.");
+	for (std::size_t i = 0; i < _data.size(); ++i)
+		_data[i] += v[i];
+}
+
+template <typename K>
+void	Vector<K>::sub(Vector<K> &v) {
+	if (!has_same_size(v))
+		throw std::logic_error("The vectors should have the same size.");
+	for (std::size_t i = 0; i < _data.size(); ++i)
+		_data[i] -= v[i];
+}
+
+template <typename K>
+void	Vector<K>::scl(K a) {
+	for (std::size_t i = 0; i < _data.size(); ++i)
+		_data[i] *= a;
+}
+
+template <typename K>
+std::ostream&	operator<<(std::ostream &os, const Vector<K> v) {
+	for (std::size_t i = 0; i < v.size(); ++i) {
+		os << "[" << v[i] << "]";
+		if (i != v.size() - 1)
+			os << std::endl;
+	}
+	return os;
+}
+
+#endif // __VECTOR_HPP__
