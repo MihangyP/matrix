@@ -2,7 +2,6 @@
 # define __MATRIX_HPP__
 
 #include "Vector.hpp"
-#include <stdexcept>
 #include <tuple>
 
 template <typename K>
@@ -62,19 +61,27 @@ void	Matrix<K>::add(Matrix<K> &v) {
 	int	is_same = v.shape() == shape();
 	if (!is_same)
 		throw std::logic_error("The Matrixs must have the same shape.");
-	for (std::size_t i = 0; i < std::get<1>(v.shape()); ++i) {
-		// TODO
+	for (std::size_t i = 0; i < _data.size(); ++i) {
+		Vector<K>	temp(v[i].get_vector());
+		_data[i].add(temp);
 	}
 }
 
 template <typename K>
 void	Matrix<K>::sub(Matrix<K> &v) {
-
+	int	is_same = v.shape() == shape();
+	if (!is_same)
+		throw std::logic_error("The Matrixs must have the same shape.");
+	for (std::size_t i = 0; i < _data.size(); ++i) {
+		Vector<K>	temp(v[i].get_vector());
+		_data[i].sub(temp);
+	}
 }
 
 template <typename K>
 void	Matrix<K>::scl(K a) {
-
+	for (std::size_t i = 0; i < _data.size(); ++i)
+		_data[i].scl(a);
 }
 
 template <typename K>
@@ -88,10 +95,9 @@ std::ostream&	operator<<(std::ostream &os, Matrix<K> &m) {
 			if (j != m[0].size() - 1)
 				os << ", ";
 		}
+		std::cout << "]";
 		if (i != matrix_height - 1)
-			std::cout << "]," << std::endl;
-		else
-			std::cout << "]";
+			std::cout << std::endl;
 	}
 
 	return os;
