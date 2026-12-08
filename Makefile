@@ -5,7 +5,8 @@ SRCS		= add_sub_scale.cpp \
 			  linear_combination.cpp \
 			  linear_interpolation.cpp \
 			  dot_product.cpp \
-			  norm.cpp
+			  norm.cpp \
+			  cosine.cpp
 
 BINS		= $(SRCS:.cpp=)
 RM			= rm -rf
@@ -24,6 +25,9 @@ dot_product: $(HEADERS) dot_product.cpp
 
 norm: $(HEADERS) norm.cpp
 	$(CXXC) $(CXXFLAGS) norm.cpp -o norm
+
+cosine: $(HEADERS) cosine.cpp
+	$(CXXC) $(CXXFLAGS) cosine.cpp -o cosine
 
 clean:
 	$(RM) $(BINS)
