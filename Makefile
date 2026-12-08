@@ -3,7 +3,8 @@ CXXFLAGS	= -Wall -Wextra -g #-Werror
 HEADERS		= Vector.hpp Matrix.hpp
 SRCS		= add_sub_scale.cpp \
 			  linear_combination.cpp \
-			  linear_interpolation.cpp
+			  linear_interpolation.cpp \
+			  dot_product.cpp
 
 BINS		= $(SRCS:.cpp=)
 RM			= rm -rf
@@ -16,6 +17,9 @@ linear_combination: $(HEADERS) linear_combination.cpp
 
 linear_interpolation: $(HEADERS) linear_interpolation.cpp
 	$(CXXC) $(CXXFLAGS) linear_interpolation.cpp -o linear_interpolation
+
+dot_product: $(HEADERS) dot_product.cpp
+	$(CXXC) $(CXXFLAGS) dot_product.cpp -o dot_product
 
 clean:
 	$(RM) $(BINS)

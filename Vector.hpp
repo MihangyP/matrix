@@ -101,6 +101,9 @@ class	Vector {
 		void	add(Vector<K>	&v);
 		void	sub(Vector<K>	&v);
 		void	scl(K			a);
+
+		// 
+		K	dot(Vector<K> v);
 };
 
 template <typename K>
@@ -123,6 +126,16 @@ template <typename K>
 void	Vector<K>::scl(K a) {
 	for (std::size_t i = 0; i < _data.size(); ++i)
 		_data[i] *= a;
+}
+
+template <typename K>
+K	Vector<K>::dot(Vector<K> v) {
+	if (!has_same_size(v))
+		throw std::logic_error("Vectors must have the same size");
+	K	result = static_cast<K>(0);
+	for (std::size_t i = 0; i < v.size(); ++i)
+		result += _data[i] * v[i];
+	return result;
 }
 
 template <typename K>
