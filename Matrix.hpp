@@ -62,7 +62,7 @@ void	Matrix<K>::add(Matrix<K> &v) {
 	if (!is_same)
 		throw std::logic_error("The Matrixs must have the same shape.");
 	for (std::size_t i = 0; i < _data.size(); ++i) {
-		Vector<K>	temp(v[i].get_vector());
+		Vector<K>	temp(v[i]);
 		_data[i].add(temp);
 	}
 }
@@ -73,7 +73,7 @@ void	Matrix<K>::sub(Matrix<K> &v) {
 	if (!is_same)
 		throw std::logic_error("The Matrixs must have the same shape.");
 	for (std::size_t i = 0; i < _data.size(); ++i) {
-		Vector<K>	temp(v[i].get_vector());
+		Vector<K>	temp(v[i]);
 		_data[i].sub(temp);
 	}
 }

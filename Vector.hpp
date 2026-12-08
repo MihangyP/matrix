@@ -110,6 +110,21 @@ void	Vector<K>::scl(K a) {
 }
 
 template <typename K>
+Vector<K>	linear_combination(std::vector<Vector<K>> &u, std::vector<K> &coefs) {
+	Vector<K>	result(u[0].size());
+
+	if (u.size() != coefs.size())
+		throw std::logic_error("The two arrays (`u` and `coefs`) must have the same size");
+	for (std::size_t i = 0; i < u.size(); ++i) {
+		Vector<K>	temp(u[i]);
+		temp.scl(coefs[i]);
+		result.add(temp);
+	}
+	
+	return result;
+}
+
+template <typename K>
 std::ostream&	operator<<(std::ostream &os, const Vector<K> v) {
 	for (std::size_t i = 0; i < v.size(); ++i) {
 		os << "[" << v[i] << "]";
