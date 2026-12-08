@@ -3,6 +3,7 @@
 
 #include "Vector.hpp"
 #include <tuple>
+#include <vector>
 
 template <typename K>
 class	Matrix {
@@ -91,6 +92,10 @@ class	Matrix {
 		void	add(Matrix<K> &v);
 		void	sub(Matrix<K> &v);
 		void	scl(K a);
+
+		// ex07
+		Vector<K>	mul_vec(Vector<K> vec);
+		Matrix<K>	mul_mat(Matrix<K> mat);
 };
 
 
@@ -123,7 +128,36 @@ void	Matrix<K>::scl(K a) {
 }
 
 template <typename K>
-std::ostream&	operator<<(std::ostream &os, Matrix<K> &m) {
+Vector<K>	Matrix<K>::mul_vec(Vector<K> vec) {
+	std::vector<K>	result(vec.size());
+
+	for (size_t i = 0; i < _data.size(); ++i) {
+		for (size_t j = 0; j < vec.size(); ++j) {
+			result[i] += _data[i][j] * vec[j];
+		}
+	}
+
+	return Vector<K>(result);
+}
+
+//
+// [3, -5]
+// [6, 8]
+//
+// [2, 1]
+// [4, 2]
+//
+// m11 = 3*2 + -5(4) = 6 - 20
+
+template <typename K>
+Matrix<K>	Matrix<K>::mul_mat(Matrix<K> mat) {
+	std::vector<Vector<K>>	result;
+	// TODO
+	return (Matrix<K>(result));
+}
+
+template <typename K>
+std::ostream&	operator<<(std::ostream &os, const Matrix<K> &m) {
 	std::size_t	matrix_height = std::get<1>(m.shape());
 
 	for (std::size_t i = 0; i < matrix_height; ++i) {
@@ -133,9 +167,9 @@ std::ostream&	operator<<(std::ostream &os, Matrix<K> &m) {
 			if (j != m[0].size() - 1)
 				os << ", ";
 		}
-		std::cout << "]";
+		os << "]";
 		if (i != matrix_height - 1)
-			std::cout << std::endl;
+			os << std::endl;
 	}
 
 	return os;
