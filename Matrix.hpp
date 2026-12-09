@@ -99,6 +99,9 @@ class	Matrix {
 
 		// ex08
 		K	trace(void);
+
+		// ex09
+		Matrix<K>	transpose(void);
 };
 
 
@@ -170,6 +173,30 @@ K	Matrix<K>::trace(void) {
 		}
 	}
 	return result;
+}
+
+// [1 4]
+// [2 5]
+// [3 6]
+//
+// [1 2 3]
+// [4 5 6]
+//
+
+template <typename K>
+Matrix<K>	Matrix<K>::transpose(void) {
+	std::vector<Vector<K>>	result;
+
+	for (std::size_t j = 0; j < _data[0].size(); ++j) {
+		std::vector<K> row;
+		for (std::size_t i = 0; i < _data.size(); ++i) {
+			row.push_back(_data[i][j]);
+		}
+		Vector<K>	row_vec(row);
+		result.push_back(row_vec);
+	}
+	
+	return Matrix<K>(result);
 }
 
 template <typename K>

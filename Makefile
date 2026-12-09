@@ -9,7 +9,8 @@ SRCS		= add_sub_scale.cpp \
 			  cosine.cpp \
 			  cross_product.cpp \
 			  matrix_multiplication.cpp \
-			  trace.cpp
+			  trace.cpp \
+			  transpose.cpp
 
 BINS		= $(SRCS:.cpp=)
 RM			= rm -rf
@@ -40,6 +41,9 @@ matrix_multiplication: $(HEADERS) matrix_multiplication.cpp
 
 trace: $(HEADERS) trace.cpp
 	$(CXXC) $(CXXFLAGS) trace.cpp -o trace
+
+transpose: $(HEADERS) transpose.cpp
+	$(CXXC) $(CXXFLAGS) transpose.cpp -o transpose
 
 clean:
 	$(RM) $(BINS)
