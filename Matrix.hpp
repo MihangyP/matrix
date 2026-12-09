@@ -85,6 +85,14 @@ class	Matrix {
 		std::tuple<std::size_t, std::size_t>	shape(void) const {
 			return std::make_tuple<std::size_t, std::size_t>(_data[0].size(), _data.size());
 		}
+		
+		std::size_t	get_height(void) const {
+			return _data.size();
+		}
+
+		std::size_t	get_width(void) const {
+			return _data[0].size();
+		}
 
 		bool	has_same_shape(const Matrix<K> &m) {
 			return this->shape() == m.shape();
@@ -114,6 +122,12 @@ class	Matrix {
 
 		// ex11
 		K	determinant(void);
+		
+		// ex12
+		Matrix<K>	inverse(void);
+
+		// ex13
+		std::size_t	rank(void);
 };
 
 
@@ -165,14 +179,31 @@ Vector<K>	Matrix<K>::mul_vec(Vector<K> vec) {
 // [2, 1]
 // [4, 2]
 //
+// [2, 4]
+// [1, 2]
+//
 // m11 = 3*2 + -5(4) = 6 - 20
+//
 
+// TODO: fix the algorithm
 template <typename K>
 Matrix<K>	Matrix<K>::mul_mat(Matrix<K> mat) {
 	std::vector<Vector<K>>	result;
 	Matrix<K>	transposed_mat = mat.transpose();
-	// TODO	
-	return (Matrix<K>(result));
+	for (std::size_t t = 0; t < _data.size(); ++t) {
+		std::vector<K> v;
+		for (std::size_t j = 0; j < mat.get_width(); ++j) {
+			K	value = static_cast<K>(0);
+			for (std::size_t i = 0; i < _data[0].size(); ++i)
+				value += _data[t][i] * mat[j][i];
+			v.push_back(value);
+		}
+		Vector<K> tmp(v);
+		v.clear();
+		result.push_back(tmp);
+	}
+	Matrix<K> response(result);
+	return response.transpose();
 }
 
 template <typename K>
@@ -244,6 +275,20 @@ K	Matrix<K>::determinant(void) {
 			throw std::logic_error("Unreachable");
 	}
 
+	return result;
+}
+
+template <typename K>
+Matrix<K>	Matrix<K>::inverse(void) {
+	std::vector<Vector<K>>	result;
+	// TODO
+	return Matrix<K>(result);
+}
+
+template <typename K>
+std::size_t	Matrix<K>::rank(void) {
+	std::size_t	result;
+	// TODO
 	return result;
 }
 

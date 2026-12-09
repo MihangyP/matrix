@@ -12,7 +12,9 @@ SRCS		= add_sub_scale.cpp \
 			  trace.cpp \
 			  transpose.cpp \
 			  row_echelon_form.cpp \
-			  determinant.cpp
+			  determinant.cpp \
+			  inverse.cpp \
+			  rank.cpp
 
 BINS		= $(SRCS:.cpp=)
 RM			= rm -rf
@@ -52,6 +54,12 @@ row_echelon_form: $(HEADERS) row_echelon_form.cpp
 
 determinant: $(HEADERS) determinant.cpp
 	$(CXXC) $(CXXFLAGS) determinant.cpp -o determinant
+
+inverse: $(HEADERS) inverse.cpp
+	$(CXXC) $(CXXFLAGS) inverse.cpp -o inverse
+
+rank: $(HEADERS) rank.cpp
+	$(CXXC) $(CXXFLAGS) rank.cpp -o rank
 
 clean:
 	$(RM) $(BINS)
