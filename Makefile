@@ -10,7 +10,9 @@ SRCS		= add_sub_scale.cpp \
 			  cross_product.cpp \
 			  matrix_multiplication.cpp \
 			  trace.cpp \
-			  transpose.cpp
+			  transpose.cpp \
+			  row_echelon_form.cpp \
+			  determinant.cpp
 
 BINS		= $(SRCS:.cpp=)
 RM			= rm -rf
@@ -44,6 +46,12 @@ trace: $(HEADERS) trace.cpp
 
 transpose: $(HEADERS) transpose.cpp
 	$(CXXC) $(CXXFLAGS) transpose.cpp -o transpose
+
+row_echelon_form: $(HEADERS) row_echelon_form.cpp
+	$(CXXC) $(CXXFLAGS) row_echelon_form.cpp -o row_echelon_form
+
+determinant: $(HEADERS) determinant.cpp
+	$(CXXC) $(CXXFLAGS) determinant.cpp -o determinant
 
 clean:
 	$(RM) $(BINS)

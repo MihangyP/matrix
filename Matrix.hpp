@@ -2,7 +2,9 @@
 # define __MATRIX_HPP__
 
 #include "Vector.hpp"
+#include <stdexcept>
 #include <tuple>
+#include <type_traits>
 #include <vector>
 
 template <typename K>
@@ -88,6 +90,10 @@ class	Matrix {
 			return this->shape() == m.shape();
 		}
 
+		bool	is_square(void) {
+			return _data.size() == _data[0].size();
+		}
+
 		// ex00
 		void	add(Matrix<K> &v);
 		void	sub(Matrix<K> &v);
@@ -102,6 +108,12 @@ class	Matrix {
 
 		// ex09
 		Matrix<K>	transpose(void);
+
+		// ex10
+		Matrix<K>	row_echelon(void);
+
+		// ex11
+		K	determinant(void);
 };
 
 
@@ -158,8 +170,8 @@ Vector<K>	Matrix<K>::mul_vec(Vector<K> vec) {
 template <typename K>
 Matrix<K>	Matrix<K>::mul_mat(Matrix<K> mat) {
 	std::vector<Vector<K>>	result;
-	(void)mat;
-	// TODO
+	Matrix<K>	transposed_mat = mat.transpose();
+	// TODO	
 	return (Matrix<K>(result));
 }
 
@@ -197,6 +209,42 @@ Matrix<K>	Matrix<K>::transpose(void) {
 	}
 	
 	return Matrix<K>(result);
+}
+
+template <typename K>
+Matrix<K>	Matrix<K>::row_echelon(void) {
+	std::vector<Vector<K>>	result;
+	// TODO
+	return Matrix<K>(result);
+}
+
+template <typename K>
+K	Matrix<K>::determinant(void) {
+	if (!this->is_square())
+		throw std::logic_error("Matrix must be square.");
+	if (_data.size() > 4)
+		throw std::range_error("Matrix must should be 4 and below.");
+	K	result = 0;
+	switch (_data.size()) {
+		case 1: {
+			result = _data[0][0];
+		} break;
+		case 2: {
+			result = (_data[0][0] * _data[1][1]) - (_data[0][1] * _data[1][0]);
+		} break;
+		case 3: {
+			result = _data[0][0] * ((_data[1][1] * _data[2][2]) - (_data[1][2] * _data[2][1]));
+			result -= _data[0][1] * ((_data[1][0] * _data[2][2]) - (_data[1][2] * _data[2][0]));
+			result += _data[0][2] * ((_data[1][0] * _data[2][1]) - (_data[1][1] * _data[2][0]));
+		} break;
+		case 4: {
+			// TODO
+		} break;
+		default:
+			throw std::logic_error("Unreachable");
+	}
+
+	return result;
 }
 
 template <typename K>
