@@ -194,9 +194,8 @@ Matrix<K>	Matrix<K>::mul_mat(Matrix<K> mat) {
 		std::size_t j = 0;
 		for (std::size_t w = 0; w < _data[0].size(); ++w) {
 			K	value = static_cast<K>(0);
-			for (std::size_t i = 0; i < _data[0].size(); ++i) {
+			for (std::size_t i = 0; i < _data[0].size(); ++i)
 				value += _data[h][i] * mat[i][j];
-			}
 			v.push_back(value);
 			++j;
 		}
@@ -251,6 +250,59 @@ Matrix<K>	Matrix<K>::row_echelon(void) {
 }
 
 template <typename K>
+K	det_matrix_3t3(Matrix<K> &m) {
+	K	result = 0;
+
+	result = m[0][0] * ((m[1][1] * m[2][2]) - (m[1][2] * m[2][1]));
+	result -= m[0][1] * ((m[1][0] * m[2][2]) - (m[1][2] * m[2][0]));
+	result += m[0][2] * ((m[1][0] * m[2][1]) - (m[1][1] * m[2][0]));
+	return result;
+}
+
+template <typename K>
+K	det_matrix_4t4(Matrix<K> &m) {
+	K	result = 0;
+		
+	Vector<K>	row1_m11({m[1][1], m[1][2], m[1][3]});
+	Vector<K>	row2_m11({m[2][1], m[2][2], m[2][3]});
+	Vector<K>	row3_m11({m[3][1], m[3][2], m[3][3]});
+	std::vector<Vector<K>>	m11_vec = {row1_m11, row2_m11, row3_m11};
+	Matrix<K>	m11(m11_vec);
+
+	Vector<K>	row1_m12({m[1][0], m[1][2], m[1][3]});
+	Vector<K>	row2_m12({m[2][0], m[2][2], m[2][3]});
+	Vector<K>	row3_m12({m[3][0], m[3][2], m[3][3]});
+	std::vector<Vector<K>>	m12_vec = {row1_m12, row2_m12, row3_m12};
+	Matrix<K>	m12(m12_vec);
+
+	Vector<K>	row1_m13({m[1][0], m[1][1], m[1][3]});
+	Vector<K>	row2_m13({m[2][0], m[2][1], m[2][3]});
+	Vector<K>	row3_m13({m[3][0], m[3][1], m[3][3]});
+	std::vector<Vector<K>>	m13_vec = {row1_m13, row2_m13, row3_m13};
+	Matrix<K>	m13(m13_vec);
+
+	Vector<K>	row1_m14({m[1][0], m[1][1], m[1][2]});
+	Vector<K>	row2_m14({m[2][0], m[2][1], m[2][2]});
+	Vector<K>	row3_m14({m[3][0], m[3][1], m[3][2]});
+	std::vector<Vector<K>>	m14_vec = {row1_m14, row2_m14, row3_m14};
+	Matrix<K>	m14(m14_vec);
+
+	Vector<K>	cofactors = m[0];
+	std::vector<Matrix<K>> matrixs = {m11, m12, m13, m14};
+
+	for (std::size_t i = 0; i < cofactors.size(); ++i) {
+		if (cofactors[i] == 0)
+			continue ;
+		if (i % 2 == 0)
+			result += cofactors[i] * det_matrix_3t3(matrixs[i]);
+		else
+			result -= cofactors[i] * det_matrix_3t3(matrixs[i]);
+	}
+
+	return result;
+}
+
+template <typename K>
 K	Matrix<K>::determinant(void) {
 	if (!this->is_square())
 		throw std::logic_error("Matrix must be square.");
@@ -265,12 +317,10 @@ K	Matrix<K>::determinant(void) {
 			result = (_data[0][0] * _data[1][1]) - (_data[0][1] * _data[1][0]);
 		} break;
 		case 3: {
-			result = _data[0][0] * ((_data[1][1] * _data[2][2]) - (_data[1][2] * _data[2][1]));
-			result -= _data[0][1] * ((_data[1][0] * _data[2][2]) - (_data[1][2] * _data[2][0]));
-			result += _data[0][2] * ((_data[1][0] * _data[2][1]) - (_data[1][1] * _data[2][0]));
+			result = det_matrix_3t3(*this);
 		} break;
 		case 4: {
-			// TODO
+			result = det_matrix_4t4(*this);
 		} break;
 		default:
 			throw std::logic_error("Unreachable");

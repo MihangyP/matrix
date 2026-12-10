@@ -28,7 +28,7 @@ int	main(void) {
 	std::cout << "-----------------------" << std::endl;
 	Vector<float>	a3({8.0, 5.0, -2.0, 4.0});
 	Vector<float>	b3({4.0, 2.5, 20.0, 4.0});
-	Vector<float>	c3({8.0, 2.5, 20.0, 4.0});
+	Vector<float>	c3({8.0, 5.0, 1.0, 4.0});
 	Vector<float>	d3({28.0, -4.0, 17.0, 1.0});
 	std::vector<Vector<float>>	abcd3 = {a3, b3, c3, d3};
 	Matrix<float>	u3(abcd3);
