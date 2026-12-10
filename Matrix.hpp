@@ -185,25 +185,26 @@ Vector<K>	Matrix<K>::mul_vec(Vector<K> vec) {
 // m11 = 3*2 + -5(4) = 6 - 20
 //
 
-// TODO: fix the algorithm
 template <typename K>
 Matrix<K>	Matrix<K>::mul_mat(Matrix<K> mat) {
 	std::vector<Vector<K>>	result;
-	Matrix<K>	transposed_mat = mat.transpose();
-	for (std::size_t t = 0; t < _data.size(); ++t) {
-		std::vector<K> v;
-		for (std::size_t j = 0; j < mat.get_width(); ++j) {
+
+	for (std::size_t h = 0; h < _data.size(); ++h) {
+		std::vector<K>	v;
+		std::size_t j = 0;
+		for (std::size_t w = 0; w < _data[0].size(); ++w) {
 			K	value = static_cast<K>(0);
-			for (std::size_t i = 0; i < _data[0].size(); ++i)
-				value += _data[t][i] * mat[j][i];
+			for (std::size_t i = 0; i < _data[0].size(); ++i) {
+				value += _data[h][i] * mat[i][j];
+			}
 			v.push_back(value);
+			++j;
 		}
-		Vector<K> tmp(v);
+		Vector<K>	a_vector(v);
+		result.push_back(a_vector);
 		v.clear();
-		result.push_back(tmp);
 	}
-	Matrix<K> response(result);
-	return response.transpose();
+	return Matrix<K>(result);
 }
 
 template <typename K>
