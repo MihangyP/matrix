@@ -51,6 +51,10 @@ class	Vector {
 			_data = v;	
 		}
 
+		void	set_value_in_vector(std::size_t i, K value) {
+			_data[i] = value;
+		}
+
 		std::size_t	size(void) const {
 			return _data.size();
 		}
