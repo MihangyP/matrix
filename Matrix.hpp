@@ -2,6 +2,7 @@
 # define __MATRIX_HPP__
 
 #include "Vector.hpp"
+#include <iterator>
 #include <stdexcept>
 #include <tuple>
 #include <type_traits>
@@ -329,10 +330,114 @@ K	Matrix<K>::determinant(void) {
 	return result;
 }
 
+template <typename K> 
+Matrix<K>	get_left_matrix(Matrix<K> &m, std::size_t i, std::size_t j) {
+	std::vector<Vector<K>>	result;
+	
+	for (std::size_t y = 0; y < m.get_height(); ++y) {
+		std::vector<K>	row;
+		if (y == j)
+			continue;
+		for (std::size_t x = 0; x < m.get_width(); ++x) {
+			if (x == i)
+				continue;
+			row.push_back(m[y][x]);
+		}
+		Vector<K>	tmp(row);
+		result.push_back(tmp);
+		row.clear();
+	}
+	
+	return Matrix<K>(result);
+}
+
+template <typename K>
+Matrix<K>	get_matrix_of_minors(Matrix<K> &m) {
+	std::vector<Vector<K>>	result;
+	for (std::size_t j = 0; j < m.get_height(); ++j) {
+		std::vector<K>	row;
+		for (std::size_t i = 0; i < m.get_width(); ++i) {
+			Matrix<K>	mm = get_left_matrix(m, i, j);
+			K	det = mm.determinant();
+			row.push_back(det);
+		}
+		Vector<K>	tmp(row);
+		result.push_back(tmp);
+		row.clear();
+	}
+	return Matrix<K>(result);
+}
+
+template <typename K>
+Matrix<K>	get_matrix_of_cofactors(Matrix<K> &m) {
+	std::vector<Vector<K>>	result;
+
+	for (std::size_t j = 0; j < m.get_height(); ++j) {
+		std::vector<K>	row;
+		for (std::size_t i = 0; i < m.get_height(); ++i) {
+			if (j == i || m[j][i] == 0 || (i == 0 && j == m.get_height() - 1) || (j == 0 && i == m.get_width() - 1))
+				row.push_back(m[j][i]);
+			else {
+				row.push_back(-m[j][i]);
+			}
+		}
+		Vector<K>	tmp(row);
+		result.push_back(tmp);
+		row.clear();
+	}
+
+	return Matrix<K>(result);
+}
+
+template <typename K>
+Matrix<K>	get_adjugate(Matrix<K> &m) {
+	std::vector<Vector<K>>	result;
+
+	for (std::size_t j = 0; j < m.get_height(); ++j) {
+		std::vector<K>	row;
+		for (std::size_t i = 0; i < m.get_width(); ++i) {
+			if (j == i)
+				row.push_back(m[j][i]);
+			else
+				row.push_back(m[i][j]);
+		}
+		Vector<K>	tmp(row);
+		result.push_back(tmp);
+		row.clear();
+	}
+	return Matrix<K>(result);
+}
+
+// step1: Generate the Matrix of Minors
+// step2: Generate the Matrix of cofactors
+// step3: Find the Adjugate/Adjoint
+// step4: Divide Adjugate by Determinant
 template <typename K>
 Matrix<K>	Matrix<K>::inverse(void) {
 	std::vector<Vector<K>>	result;
-	// TODO
+
+	if (this->determinant() == 0)
+		throw std::logic_error("A singular matrix does not have a matrix inverse.");
+	if (!this->is_square())
+		throw std::logic_error("The matrix must be square.");
+
+	// step1
+	Matrix<K>	matrix_of_minors = get_matrix_of_minors(*this);
+	// step2
+	Matrix<K>	matrix_of_cofactors = get_matrix_of_cofactors(matrix_of_minors);
+	// step3
+	Matrix<K>	adjugate = get_adjugate(matrix_of_cofactors);
+	// step4
+	K	det = this->determinant();
+	for (std::size_t j = 0; j < _data.size(); ++j) {
+		std::vector<K>	row;
+		for (std::size_t i = 0; i < _data[0].size(); ++i)
+			row.push_back(adjugate[j][i] / det);
+		Vector<K>	tmp(row);
+		result.push_back(tmp);
+		row.clear();
+	}
+
 	return Matrix<K>(result);
 }
 
