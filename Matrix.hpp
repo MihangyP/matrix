@@ -2,6 +2,7 @@
 # define __MATRIX_HPP__
 
 #include "Vector.hpp"
+#include <iterator>
 #include <stdexcept>
 #include <tuple>
 #include <vector>
@@ -242,12 +243,13 @@ Matrix<K>	Matrix<K>::transpose(void) {
 }
 
 template <typename K>
-std::size_t	find_pivot(std::vector<Vector<K> > &m, std::size_t c, std::size_t r) {
-	for (; r < m.size(); ++r) {
-		if (m[r][c] != 0)
-			return r;
+std::size_t	find_pivot(std::vector<Vector<K>> m, std::size_t row, std::size_t col) {
+	for (; row < m.size(); ++row) {
+		if (m[row][col] != 0) {
+			return row;
+		}
 	}
-	return m.size();   // no pivot found
+	return m.size();
 }
 
 template <typename K>
@@ -255,68 +257,40 @@ Matrix<K>	Matrix<K>::row_echelon(void) {
 	std::vector<Vector<K> >	result(_data);
 	std::size_t	rows = result.size();
 	std::size_t	cols = result[0].size();
-	std::size_t	r = 0;
-	std::size_t	c = 0;
-
-	while (r < rows && c < cols) {
-		std::size_t	p = find_pivot(result, c, r);
-		if (p == rows) {          // empty column: go to the next one
-			++c;
+	std::size_t	row = 0;
+	std::size_t	col = 0;
+	
+	while (row < rows && col < cols) {
+		std::size_t p = find_pivot(result, row, col);
+		if (p == rows) {
+			++col;
 			continue ;
 		}
-		if (p != r)
-			std::swap(result[r], result[p]);
 
-		for (std::size_t i = r + 1; i < rows; ++i) {
-			K	factor = result[i][c] / result[r][c];
-			for (std::size_t x = c + 1; x < cols; ++x)
-				result[i].set_value_in_vector(x, result[i][x] - factor * result[r][x]);
-			result[i].set_value_in_vector(c, 0);   // exact zero under the pivot
+		K pivot_value = result[p][col];
+
+		if (p != row)
+			std::swap(result[row], result[p]);
+
+		for (std::size_t x = 0; x < cols; ++x) {
+			K value = result[row][x] / pivot_value;
+			result[row].set_value_in_vector(x, value);
 		}
-		++r;
-		++c;
+
+		for (std::size_t y = row + 1; y < rows; ++y) {
+			K factor = result[y][col];
+			for (std::size_t x = col; x < cols; ++x) {
+				K value = result[y][x] - factor * result[row][x];
+				result[y].set_value_in_vector(x, value);
+			}
+			result[y].set_value_in_vector(col, K(0));
+		}
+
+		++row;
+		++col;
 	}
 	return Matrix<K>(result);
 }
-
-//template <typename K>
-//std::size_t	find_pivot(std::vector<Vector<K>> &m, std::size_t c, std::size_t r) {
-	//while (r < m.size()) {
-		//if (m[r][c] != 0)
-			//return r;
-		//++r;
-	//}
-	//// No pivot exists
-	//return m.size();
-//}
-
-//template <typename K>
-//Matrix<K>	Matrix<K>::row_echelon(void) {
-	//std::vector<Vector<K>>	result(_data);
-	//std::size_t r = 0;
-	//std::size_t c = 0;
-	//while (r < _data.size() && c < _data[0].size()) {
-		//size_t pivot = find_pivot(result, c, r);
-		//if (pivot == _data.size()) {
-			//++c;
-			//continue ;
-		//}
-
-		//if (pivot != r)
-			//std::swap(result[r], result[pivot]);
-
-		//for (std::size_t i = r + 1; i < _data.size(); ++i) {
-			//float factor = _data[i][c] / _data[r][c];
-			//for (std::size_t x = c + 1; x < _data[0].size(); ++x) {
-				//result[i].set_value_in_vector(x, _data[i][x] - factor * _data[r][x]);
-			//}
-			//result[i].set_value_in_vector(c, 0);
-		//}
-		//++c;
-		//++r;
-	//}
-	//return Matrix<K>(result);
-//}
 
 template <typename K>
 K	det_matrix_3t3(Matrix<K> &m) {
