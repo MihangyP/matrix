@@ -274,13 +274,19 @@ Matrix<K>	Matrix<K>::row_echelon(void) {
 
 		for (std::size_t x = 0; x < cols; ++x) {
 			K value = result[row][x] / pivot_value;
+			if (value == -0)
+				value = std::abs(value);
 			result[row].set_value_in_vector(x, value);
 		}
 
-		for (std::size_t y = row + 1; y < rows; ++y) {
+		for (std::size_t y = 0; y < rows; ++y) {
+			if (y == row)
+				continue;
 			K factor = result[y][col];
 			for (std::size_t x = col; x < cols; ++x) {
 				K value = result[y][x] - factor * result[row][x];
+				if (value == -0)
+					value = std::abs(value);
 				result[y].set_value_in_vector(x, value);
 			}
 			result[y].set_value_in_vector(col, K(0));
