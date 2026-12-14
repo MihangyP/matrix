@@ -1,5 +1,5 @@
 CXXC 		= c++
-CXXFLAGS	= -Wall -Wextra -g #-Werror
+CXXFLAGS	= -Wall -Wextra -Werror
 HEADERS		= Vector.hpp Matrix.hpp
 SRCS		= add_sub_scale.cpp 		\
 			  linear_combination.cpp	\
@@ -15,8 +15,6 @@ SRCS		= add_sub_scale.cpp 		\
 			  determinant.cpp			\
 			  inverse.cpp				\
 			  rank.cpp					\
-			  projection_matrix.cpp		\
-			  complex_vector_spaces.cpp
 
 BINS		= $(SRCS:.cpp=)
 RM			= rm -rf
@@ -62,12 +60,6 @@ inverse: $(HEADERS) inverse.cpp
 
 rank: $(HEADERS) rank.cpp
 	$(CXXC) $(CXXFLAGS) rank.cpp -o rank
-
-projection_matrix: $(HEADERS) projection_matrix.cpp
-	$(CXXC) $(CXXFLAGS) projection_matrix.cpp -o projection_matrix
-
-complex_vector_spaces: $(HEADERS) complex_vector_spaces.cpp
-	$(CXXC) $(CXXFLAGS) complex_vector_spaces.cpp -o complex_vector_spaces
 
 clean:
 	$(RM) $(BINS)
